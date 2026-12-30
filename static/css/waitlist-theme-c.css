@@ -71,3 +71,29 @@
 }
 .theme-c .field select:focus { border-color: var(--navy); background-color: rgba(255, 255, 255, 0.6); }
 .theme-c .field select.is-placeholder { color: var(--paper-soft); }
+
+/* Mock: What's Inside on a cream paper card (enabled with .inside-card) */
+.theme-c .inside-card .inside-paper {
+  background-color: var(--paper);
+  background-image: url("../img/paper_grain.png");
+  border-radius: 3px;
+  padding: 34px 22px 8px;
+  color: var(--paper-ink);
+}
+.theme-c .inside-card .section-title { color: var(--paper-ink); }
+.theme-c .inside-card .roman,
+.theme-c .inside-card .roman li { border-color: rgba(30, 33, 64, 0.2); }
+.theme-c .inside-card .roman li:first-child { border-top-color: rgba(30, 33, 64, 0.2); }
+.theme-c .inside-card .roman { border-bottom: none; }
+.theme-c .inside-card .num { color: var(--paper-faint); }
+.theme-c .inside-card .item h3 { color: var(--paper-ink); }
+.theme-c .inside-card .item p { color: var(--paper-soft); }
+.theme-c .inside-card .inside-paper { padding-bottom: 28px; }
+.theme-c .inside-card .btn-ghost {
+  display: flex; width: 100%; max-width: none; margin: 28px 0 0;
+  background: var(--navy); border-color: var(--navy); color: var(--cream);
+}
+.theme-c .inside-card .btn-ghost:hover { background: #2A2E58; border-color: #2A2E58; }
+@media (min-width: 600px) {
+  .theme-c .inside-card .inside-paper { padding: 48px 44px 40px; max-width: 640px; margin: 0 auto; }
+}
