@@ -1,0 +1,73 @@
+/* Theme C: navy page, cream headline, rules and button, cream card for the form. */
+:root {
+  --paper: #E7E2DB;
+  --paper-ink: #1E2140;
+  --paper-soft: #474B6B;
+  --paper-faint: #5A5E78;
+  --cream: #E9E4DC;
+  --cream-rule: rgba(233, 228, 220, 0.22);
+  --cream-rule-strong: rgba(233, 228, 220, 0.45);
+}
+.theme-c .display { color: var(--cream); }
+.theme-c .eyebrow { color: rgba(233, 228, 220, 0.72); }
+.theme-c .lede { color: rgba(233, 228, 220, 0.74); }
+
+.theme-c .signup {
+  max-width: 440px;
+  margin-top: 40px;
+  padding: 30px 22px 26px;
+  background-color: var(--paper);
+  background-image: url("../img/paper_grain.png");
+  color: var(--paper-ink);
+  border-radius: 3px;
+}
+.theme-c .field label { color: var(--paper-ink); font-weight: 600; }
+.theme-c .field label span, .theme-c .field label .opt { color: var(--paper-soft); }
+.theme-c .field input {
+  border-color: rgba(30, 33, 64, 0.55);
+  background: rgba(255, 255, 255, 0.38);
+  color: var(--paper-ink);
+}
+.theme-c .field input:focus { border-color: var(--navy); background: rgba(255, 255, 255, 0.6); }
+.theme-c .field input[aria-invalid="true"] { border-color: #9A4A4A; }
+.theme-c .field input:-webkit-autofill {
+  -webkit-text-fill-color: var(--paper-ink);
+  -webkit-box-shadow: 0 0 0 100px #F1EDE6 inset;
+  caret-color: var(--paper-ink);
+}
+.theme-c .signup .btn { background: var(--navy); border-color: var(--navy); color: var(--cream); }
+.theme-c .signup .btn:hover { background: #2A2E58; }
+.theme-c .signup .btn:focus-visible { outline-color: var(--navy); }
+.theme-c .msg { color: #8E3B3B; }
+.theme-c .fine { color: var(--paper-soft); }
+.theme-c .done-rule { background: rgba(30, 33, 64, 0.4); }
+.theme-c .done-title { color: var(--paper-ink); }
+.theme-c .done-sub { color: var(--paper-soft); }
+
+.theme-c .block { border-top-color: var(--cream-rule); }
+.theme-c .section-title { color: var(--cream); }
+.theme-c .roman { border-bottom-color: var(--cream-rule); }
+.theme-c .roman li { border-top-color: var(--cream-rule); }
+.theme-c .num { color: rgba(233, 228, 220, 0.55); }
+.theme-c .item h3 { color: var(--cream); }
+.theme-c .btn-ghost {
+  background: var(--cream);
+  border-color: var(--cream);
+  color: var(--navy);
+}
+.theme-c .btn-ghost:hover { background: #F4F0E9; border-color: #F4F0E9; }
+.theme-c .foot { border-top-color: var(--cream-rule); }
+
+@media (min-width: 600px) {
+  .theme-c .signup { padding: 40px 44px 34px; margin-top: 48px; }
+}
+
+/* Dropdown on the cream card: navy text, navy chevron */
+.theme-c .field select {
+  border-color: rgba(30, 33, 64, 0.55);
+  background-color: rgba(255, 255, 255, 0.38);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5l6 6 6-6' fill='none' stroke='%231E2140' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  color: var(--paper-ink);
+}
+.theme-c .field select:focus { border-color: var(--navy); background-color: rgba(255, 255, 255, 0.6); }
+.theme-c .field select.is-placeholder { color: var(--paper-soft); }

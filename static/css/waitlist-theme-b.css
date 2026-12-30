@@ -1,0 +1,40 @@
+/* Theme B: navy hero and footer, aged-paper sections in between. */
+:root {
+  --paper: #E7E2DB;
+  --paper-ink: #1E2140;
+  --paper-soft: #474B6B;
+  --paper-faint: #5A5E78;
+  --paper-rule: rgba(30, 33, 64, 0.18);
+  --paper-rule-strong: rgba(30, 33, 64, 0.42);
+}
+.theme-b .block {
+  position: relative;
+  z-index: 0;
+  border-top: 0;
+  color: var(--paper-ink);
+}
+.theme-b .block::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0; bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background-color: var(--paper);
+  background-image: url("../img/paper_grain.png");
+}
+.theme-b .block + .block::before { border-top: 1px solid var(--paper-rule); }
+.theme-b .section-title { color: var(--paper-ink); }
+.theme-b .roman { border-bottom-color: var(--paper-rule); }
+.theme-b .roman li { border-top-color: var(--paper-rule); }
+.theme-b .num { color: var(--paper-faint); }
+.theme-b .item h3 { color: var(--paper-ink); }
+.theme-b .item p { color: var(--paper-soft); }
+.theme-b .btn-ghost {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #EFEBE3;
+}
+.theme-b .btn-ghost:hover { background: #2A2E58; border-color: #2A2E58; }
+.theme-b .foot { border-top: 0; }

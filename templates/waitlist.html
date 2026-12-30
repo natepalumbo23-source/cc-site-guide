@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="{{ '#E7E2DB' if theme == 'a' else '#1E2140' }}" />
+  <meta name="description" content="Join the waitlist for the Credit Cowboy Private Credit Interview Guide." />
+  <title>Waitlist | Credit Cowboy Private Credit Interview Guide</title>
+  <link rel="icon" href="{{ url_for('static', filename='img/logo_white.png') }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/waitlist.css') }}" />
+  {% if theme %}<link rel="stylesheet" href="{{ url_for('static', filename='css/waitlist-theme-' ~ theme ~ '.css') }}" />{% endif %}
+</head>
+<body{% if theme %} class="theme-{{ theme }}"{% endif %}>
+  <main class="page">
+    <header class="top">
+      <img class="logo" src="{{ url_for('static', filename='img/logo_navy_hi.png' if theme == 'a' else 'img/logo_white.png') }}" alt="Credit Cowboy" width="187" height="224" />
+    </header>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">Private Credit Interview Guide</p>
+      <h1 id="hero-title" class="display">Join the<br />Waitlist</h1>
+      <p class="lede">Interview prep built for private credit.<br class="desk" /> Get in first when the guide launches.</p>
+
+      <div class="signup" id="signup">
+        <form class="form" id="waitlist-form" action="/api/waitlist" method="post" novalidate{% if request.args.get('joined') == '1' %} hidden{% endif %}>
+          <div class="field">
+            <label for="first_name">First Name <span class="opt">(Optional)</span></label>
+            <input id="first_name" name="first_name" type="text" autocomplete="given-name" maxlength="80" />
+          </div>
+          <div class="field">
+            <label for="role">Where Are You Now <span class="opt">(Optional)</span></label>
+            <div class="select-wrap">
+              <select id="role" name="role">
+                <option value="" selected>Select one</option>
+                <option value="Student">Student</option>
+                <option value="Sell-Side (IB, CB, etc.)">Sell-Side (IB, CB, etc.)</option>
+                <option value="Buyside (Credit, PE, etc)">Buyside (Credit, PE, etc)</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required aria-describedby="form-msg" />
+          </div>
+          {% if theme %}<input type="hidden" name="theme" value="{{ theme }}" />{% endif %}
+          <div class="hp" aria-hidden="true">
+            <label for="website">Website</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <button class="btn" type="submit"><span>Join the Waitlist</span></button>
+          <p class="msg" id="form-msg" role="alert" aria-live="polite">{% if request.args.get('error') == 'missing' %}Enter your email.{% elif request.args.get('error') %}That email doesn&rsquo;t look right. Check it and try again.{% endif %}</p>
+        </form>
+
+        <div class="done" id="done" tabindex="-1"{% if request.args.get('joined') != '1' %} hidden{% endif %}>
+          <p class="done-rule" aria-hidden="true"></p>
+          <h2 class="done-title">You&rsquo;re on the list.</h2>
+          <p class="done-sub">We&rsquo;ll email you when the guide launches.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="inside-title">
+      <h2 id="inside-title" class="section-title">What&rsquo;s Inside</h2>
+      <ol class="roman">
+        <li>
+          <span class="num">i</span>
+          <div class="item">
+            <h3>Q&amp;As for Private Credit Interviews</h3>
+            <p>The questions you&rsquo;ll get, and how to answer them.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num">ii</span>
+          <div class="item">
+            <h3>Paper LBO Practice</h3>
+            <p>Practice templates and walkthroughs.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num">iii</span>
+          <div class="item">
+            <h3>Case Studies &amp; Model Tests</h3>
+            <p>Work through real credit scenarios, then build the model.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num">iv</span>
+          <div class="item">
+            <h3>Resume Building</h3>
+            <p>How to structure your resume for credit and other buy side roles.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num">v</span>
+          <div class="item">
+            <h3>Recruiting &amp; Networking Templates</h3>
+            <p>Networking outreach templates to find job opportunities and get in front of the right people.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="block" aria-labelledby="perks-title">
+      <h2 id="perks-title" class="section-title">Why Join the Waitlist</h2>
+      <ol class="roman perks">
+        <li>
+          <span class="num">i</span>
+          <div class="item">
+            <h3>First Access at Launch</h3>
+            <p>The waitlist gets the launch email first.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num">ii</span>
+          <div class="item">
+            <h3>Early Access to a Paper LBO Practice Sample</h3>
+            <p>Sent to the waitlist ahead of launch.</p>
+          </div>
+        </li>
+      </ol>
+      <a class="btn btn-ghost" href="#signup" data-back>Join the Waitlist</a>
+    </section>
+
+    <footer class="foot">
+      <img class="foot-logo" src="{{ url_for('static', filename='img/logo_navy_hi.png' if theme == 'a' else 'img/logo_white.png') }}" alt="" width="187" height="224" />
+      <p class="foot-line">
+        <span>&copy; 2026 Credit Cowboy</span>
+        <span class="dot" aria-hidden="true"></span>
+        <a href="https://www.instagram.com/creditcowboy/" rel="noopener">Instagram @creditcowboy</a>
+      </p>
+    </footer>
+  </main>
+
+  <script>
+  (function () {
+    var form = document.getElementById('waitlist-form');
+    var msg = document.getElementById('form-msg');
+    var done = document.getElementById('done');
+    var btn = form.querySelector('button[type=submit]');
+    var email = document.getElementById('email');
+    var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    function showDone() {
+      form.hidden = true;
+      done.hidden = false;
+      done.focus({ preventScroll: true });
+    }
+    function showError(text) {
+      msg.textContent = text;
+      email.setAttribute('aria-invalid', 'true');
+    }
+    email.addEventListener('input', function () {
+      msg.textContent = '';
+      email.removeAttribute('aria-invalid');
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var value = email.value.trim();
+      if (!value) { showError('Enter your email.'); email.focus(); return; }
+      if (!EMAIL_RE.test(value)) { showError('That email doesn\u2019t look right. Check it and try again.'); email.focus(); return; }
+      btn.disabled = true;
+      btn.classList.add('busy');
+      fetch('/api/waitlist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          email: value,
+          first_name: document.getElementById('first_name').value.trim(),
+          role: document.getElementById('role').value,
+          website: document.getElementById('website').value
+        })
+      }).then(function (r) {
+        return r.json().then(function (d) { return { ok: r.ok, data: d }; });
+      }).then(function (res) {
+        if (res.ok && res.data.ok) { showDone(); return; }
+        showError(res.data.error || 'Something went wrong. Try again.');
+      }).catch(function () {
+        showError('Something went wrong. Try again.');
+      }).then(function () {
+        btn.disabled = false;
+        btn.classList.remove('busy');
+      });
+    });
+
+    var params = new URLSearchParams(location.search);
+    if (params.get('joined') === '1') showDone();
+    if (params.get('error')) showError(params.get('error') === 'missing' ? 'Enter your email.' : 'That email doesn\u2019t look right. Check it and try again.');
+
+    var role = document.getElementById('role');
+    function syncRole() { role.classList.toggle('is-placeholder', !role.value); }
+    role.addEventListener('change', syncRole);
+    syncRole();
+
+    document.querySelectorAll('[data-back]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.getElementById('signup').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (!form.hidden) setTimeout(function () { email.focus({ preventScroll: true }); }, 450);
+      });
+    });
+  })();
+  </script>
+</body>
+</html>
