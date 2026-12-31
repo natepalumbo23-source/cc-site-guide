@@ -464,7 +464,7 @@ WAITLIST_THEMES = {"a", "b", "c"}
 WAITLIST_ROLES = (
     "Student",
     "Sell-Side (IB, CB, etc.)",
-    "Buyside (Credit, PE, etc)",
+    "Buyside (Credit, PE, Hedge Fund, etc)",
     "Other",
 )
 
