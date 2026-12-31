@@ -463,8 +463,8 @@ def _wants_json():
 WAITLIST_THEMES = {"a", "b", "c"}
 WAITLIST_ROLES = (
     "Student",
-    "Sell-Side (IB, CB, etc.)",
-    "Buyside (Credit, PE, Hedge Fund, etc.)",
+    "Sell-Side (IB, LevFin, CB, etc.)",
+    "Buyside (Credit, PE, HF, etc.)",
     "Other",
 )
 
